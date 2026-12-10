@@ -1,4 +1,3 @@
-
 mod player;
 mod animation;
 mod camera;
@@ -18,14 +17,14 @@ async fn main() {
     // Sistemleri oluştur
     let knight_texture = load_texture("assets/knight_sheet.png")
         .await
-        .unwrap();
+        .expect("assets/knight_sheet.png yuklenemedi");
 
     knight_texture.set_filter(FilterMode::Nearest);
 
     let mut player = Player::new();
     let mut animator = Animator::new(&knight_texture);
     let mut camera = CameraFollow::new(&player);
-    let world = World::new();
+    let world = World::new().await;
     let mut hud = Hud::new();
 
     loop {
@@ -46,8 +45,12 @@ async fn main() {
         // FPS
         hud.update(delta);
 
-        // Ekranı temizle
+        // Ekranı temizle (görsel yüklenemezse bu renk görünür)
         clear_background(Color::from_rgba(105, 180, 235, 255));
+
+        // Arka plan: ekran koordinatlarında, her şeyin arkasında
+        set_default_camera();
+        world.draw_background(camera.x());
 
         // Oyun kamerası
         camera.apply();

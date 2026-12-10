@@ -27,6 +27,11 @@ impl CameraFollow {
         self.y += (target_y - self.y) * smoothness;
     }
 
+    /// Arka plan parallax'ı için kameranın yumuşatılmış X konumu.
+    pub fn x(&self) -> f32 {
+        self.x
+    }
+
     pub fn apply(&self) {
         let camera = Camera2D {
             target: vec2(self.x, self.y),
